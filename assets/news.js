@@ -1,8 +1,8 @@
 /* =========================================================
-   NEWS 一覧／記事ページの共通描画（3案で共通）
-   - ?id=p1      … 記事ページ（WordPress: single.php）
-   - ?cat=演奏会 … カテゴリ絞り込み（WordPress: category.php）
-   - パラメータなし … 一覧ページ（WordPress: home.php / archive.php）
+   お知らせ 記事ページの共通描画（3案で共通）／WordPress: single.php 相当
+   - 導線は「トップのNEWS欄（最新3件）→ 記事ページ → トップへ戻る」の2階層
+   - 一覧ページは持たない（?id なしで開いた場合はトップのNEWS欄へ移動）
+   - 種類「公演情報」の投稿だけ公演情報の表を表示し、公演日が過ぎたら「終了しました」
    見た目は各案のHTML側のCSSで切り替える。クラス名は WP テーマでもそのまま使える想定。
    ========================================================= */
 window.CNNews = (function () {
@@ -11,57 +11,44 @@ window.CNNews = (function () {
   const parts = n => { const [y, m, d] = n.d.split("."); return { y, m: +m, d: +d }; };
   const dateHTML = n => { const p = parts(n); return `<time class="nw-date" datetime="${n.d.replace(/\./g, "-")}"><span class="y">${p.y}</span><span class="md">${p.m}.${p.d}</span><span class="w">${n.w}</span></time>`; };
   const ex = n => n.lead.length > 46 ? n.lead.slice(0, 46) + "…" : n.lead;
+  // 公演の状態（公演日の翌日から「終了しました」）
+  const status = n => {
+    if (n.type !== "concert" || !n.ev) return "";
+    const end = new Date(n.ev + "T23:59:59+09:00");
+    return Date.now() > end ? `<span class="nw-st">終了しました</span>` : `<span class="nw-st up">開催予定</span>`;
+  };
+  // 状態バッジは3案共通の最小スタイル
+  const st = document.createElement("style");
+  st.textContent = `.nw-st{display:inline-block;font-size:11px;letter-spacing:.08em;line-height:1.9;padding:0 10px;border-radius:99px;background:#8d8781;color:#fff;font-family:"Noto Sans JP","Zen Maru Gothic",sans-serif;font-style:normal;font-weight:400;vertical-align:middle}.nw-st.up{background:#c0563f}.post-nav{display:flex!important;justify-content:center}.post-nav .none{display:none}`;
+  document.head.appendChild(st);
 
   function item(n) {
     return `<a class="nw-item" href="?id=${n.id}">
       <figure class="nw-thumb"><img src="assets/img/${n.img}.jpg" alt="" loading="lazy"></figure>
       <div class="nw-txt">
-        <div class="nw-meta">${dateHTML(n)}<span class="nw-cat">${esc(n.cat)}</span></div>
+        <div class="nw-meta">${dateHTML(n)}<span class="nw-cat">${esc(n.cat)}</span>${status(n)}</div>
         <h3 class="nw-ttl">${esc(n.t)}</h3>
         <p class="nw-ex">${esc(ex(n))}</p>
         <span class="nw-more">続きを読む</span>
       </div></a>`;
   }
 
-  function archive(root, opt) {
-    const cats = CN.newsCats;
-    let cur = q.get("cat") || "すべて";
-    const count = c => c === "すべて" ? CN.news.length : CN.news.filter(n => n.cat === c).length;
-    root.innerHTML = `
-      <div class="nw-tabs" role="tablist">${cats.map(c => `<button data-c="${c}" class="${c === cur ? "on" : ""}">${c}<span class="n">${count(c)}</span></button>`).join("")}</div>
-      <div class="nw-list"></div>
-      <div class="nw-pager"><span class="prev">‹</span><span class="on">1</span><span class="next">›</span></div>`;
-    const list = root.querySelector(".nw-list");
-    function draw() {
-      const L = CN.news.filter(n => cur === "すべて" || n.cat === cur);
-      list.innerHTML = L.length ? L.map(item).join("") : `<p class="nw-empty">このカテゴリの投稿はまだありません。</p>`;
-      list.classList.remove("show"); void list.offsetWidth; list.classList.add("show");
-    }
-    root.querySelectorAll(".nw-tabs button").forEach(b => b.onclick = () => {
-      cur = b.dataset.c;
-      root.querySelectorAll(".nw-tabs button").forEach(x => x.classList.toggle("on", x === b));
-      history.replaceState(null, "", cur === "すべて" ? location.pathname : `?cat=${encodeURIComponent(cur)}`);
-      draw();
-    });
-    draw();
-  }
-
   function single(root, n, opt) {
-    const i = CN.news.indexOf(n), newer = CN.news[i - 1], older = CN.news[i + 1];
+    const back = `${opt.top}#news`;
     document.title = `${n.t}｜女声合唱団 Coro Natura`;
     const rel = CN.news.filter(x => x !== n).slice(0, 3);
     root.innerHTML = `
-      <div class="nw-bc"><a href="${opt.top}">TOP</a><span>/</span><a href="?">NEWS</a><span>/</span><em>${esc(n.t)}</em></div>
+      <div class="nw-bc"><a href="${opt.top}">TOP</a><span>/</span><a href="${back}">NEWS</a><span>/</span><em>${esc(n.t)}</em></div>
       <article class="post">
         <div class="post-head">
-          <div class="nw-meta">${dateHTML(n)}<a class="nw-cat" href="?cat=${encodeURIComponent(n.cat)}">${esc(n.cat)}</a></div>
+          <div class="nw-meta">${dateHTML(n)}<span class="nw-cat">${esc(n.cat)}</span>${status(n)}</div>
           <h1 class="post-ttl">${esc(n.t)}</h1>
         </div>
         <div class="post-grid">
           <figure class="post-eye"><img src="assets/img/${n.img}.jpg" alt="${esc(n.t)}"><figcaption>タップで拡大</figcaption></figure>
           <div class="post-main">
             <div class="post-body">${n.body.map(p => `<p>${esc(p)}</p>`).join("")}</div>
-            ${n.info ? `<dl class="post-info"><div class="post-info-h">公演情報</div>${n.info.map(([k, v]) => `<div class="r"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
+            ${n.type === "concert" && n.info ? `<dl class="post-info"><div class="post-info-h">公演情報 ${status(n)}</div>${n.info.map(([k, v]) => `<div class="r"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
             ${n.cta ? `<a class="post-cta" href="${opt.top}${n.cta[1]}">${esc(n.cta[0])}</a>` : ""}
             <div class="post-share"><span>SHARE</span>
               <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(location.href)}" target="_blank" rel="noopener">Facebook</a>
@@ -70,12 +57,8 @@ window.CNNews = (function () {
           </div>
         </div>
       </article>
-      <div class="post-nav">
-        ${older ? `<a class="older" href="?id=${older.id}"><small>前の記事</small><span>${esc(older.t)}</span></a>` : `<span class="older none"></span>`}
-        <a class="to-list" href="?">一覧へ戻る</a>
-        ${newer ? `<a class="newer" href="?id=${newer.id}"><small>次の記事</small><span>${esc(newer.t)}</span></a>` : `<span class="newer none"></span>`}
-      </div>
-      <section class="post-rel"><h2>その他のお知らせ</h2><div class="nw-list show">${rel.map(item).join("")}</div></section>`;
+      <div class="post-nav"><span class="older none"></span><a class="to-list" href="${back}">← TOPに戻る</a><span class="newer none"></span></div>
+      ${rel.length ? `<section class="post-rel"><h2>その他のお知らせ</h2><div class="nw-list show">${rel.map(item).join("")}</div></section>` : ""}`;
     // 画像拡大
     const lb = document.createElement("div"); lb.className = "nw-lb"; lb.innerHTML = `<img alt=""><button aria-label="閉じる">✕</button>`; document.body.appendChild(lb);
     root.querySelector(".post-eye").onclick = () => { lb.querySelector("img").src = `assets/img/${n.img}.jpg`; lb.classList.add("on"); };
@@ -85,10 +68,10 @@ window.CNNews = (function () {
   }
 
   function mount(opt) {
-    const root = document.getElementById("news-root");
-    const id = q.get("id"), n = CN.news.find(x => x.id === id);
-    document.body.classList.add(n ? "is-single" : "is-archive");
-    if (n) single(root, n, opt); else archive(root, opt);
+    const n = CN.news.find(x => x.id === q.get("id"));
+    if (!n) { location.replace(`${opt.top}#news`); return; }  // 一覧ページは持たない
+    document.body.classList.add("is-single");
+    single(document.getElementById("news-root"), n, opt);
     scrollTo(0, 0);
   }
   return { mount };
