@@ -323,7 +323,7 @@ footer small{font-size:11px;opacity:.7;letter-spacing:.15em}
   <div class="wrap">
     <div class="head pop"><span class="chip">お知らせ</span><h2>Latest <em>news</em></h2></div>
     <div class="ngrid" id="ngrid"></div>
-    <div class="more"><a href="#" class="btn p">お知らせ一覧へ →</a></div>
+    <div class="more"><a href="C_News.html" class="btn p">お知らせ一覧へ →</a></div>
   </div>
 </section>
 
@@ -402,7 +402,7 @@ function ctab(i){$('#cpanel').innerHTML=`<p>${CN.conductor.paras[i]}</p>`;$('#cp
 $$('#ctabs button').forEach(b=>b.onclick=()=>{$$('#ctabs button').forEach(x=>x.classList.toggle('on',x===b));ctab(+b.dataset.i)});ctab(0);
 
 /* news */
-$('#ngrid').innerHTML=CN.news.map(n=>`<a href="#" class="nc pop"><figure><img src="assets/img/${n.img}.jpg" alt="" loading="lazy"></figure><div class="b"><div class="m"><span class="en">${CN.fmt(n.d)}</span><span class="cat">${n.cat}</span></div><h4>${n.t}</h4></div></a>`).join('')+`<div class="nc empty-card pop">投稿がありません。</div>`;
+$('#ngrid').innerHTML=CN.news.slice(0,3).map(n=>`<a href="C_News.html?id=${n.id}" class="nc pop"><figure><img src="assets/img/${n.img}.jpg" alt="" loading="lazy"></figure><div class="b"><div class="m"><span class="en">${CN.fmt(n.d)}</span><span class="cat">${n.cat}</span></div><h4>${n.t}</h4></div></a>`).join('');
 
 /* reveal */
 var io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);e.target.querySelectorAll('[data-count]').forEach(c=>{const to=+c.dataset.count,t0=performance.now();(function g(t){const p=Math.min((t-t0)/1400,1);c.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(g)})(t0)})}),{threshold:.12});

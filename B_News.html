@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>NEWS｜女声合唱団 Coro Natura（デザイン案B Harmony）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;1,400&family=Shippori+Mincho:wght@400;500&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f5f0e8;--cream2:#ede6da;--white:#fffcf7;--ink:#2b2826;--sub:#7a726b;--line:#ddd4c6;--rose:#a4707c;--rose-d:#7d505b;--rose-l:#ead9d9;--en:"Cormorant",serif;--min:"Shippori Mincho",serif;--sans:"Noto Sans JP",sans-serif;--r:20px;--ease:cubic-bezier(.22,.61,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);font-weight:300;color:var(--ink);background:var(--cream);line-height:2.05;letter-spacing:.06em;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+
+header{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(24px,4.5vw,64px);background:rgba(245,240,232,.93);backdrop-filter:blur(10px)}
+.logo{font-family:var(--en);font-size:26px;font-style:italic;line-height:1}
+nav ul{display:flex;list-style:none;gap:32px;align-items:center}
+nav a{font-family:var(--en);font-size:17px;letter-spacing:.12em;opacity:.8;transition:opacity .3s}
+nav a:hover{opacity:1}nav a.on{opacity:1;color:var(--rose)}
+nav .contact{border:1px solid currentColor;border-radius:999px;padding:5px 20px;opacity:1}
+nav .contact:hover{background:var(--rose);border-color:var(--rose);color:#fff}
+.burger{display:none;background:none;border:0;font-family:var(--en);font-size:17px;letter-spacing:.15em;cursor:pointer}
+
+.ph{max-width:1180px;margin:0 auto;padding:clamp(60px,8vw,110px) clamp(24px,5vw,40px) clamp(30px,4vw,50px);display:flex;align-items:baseline;gap:6px 20px;flex-wrap:wrap}
+.ph .no{font-family:var(--en);color:var(--rose);font-size:16px}
+.ph h1{font-family:var(--en);font-weight:400;font-size:clamp(60px,9vw,130px);line-height:.95}
+.ph p{font-family:var(--min);font-size:13px;letter-spacing:.3em;color:var(--sub)}
+body.is-single .ph{display:none}
+
+main{max-width:1180px;margin:0 auto;padding:0 clamp(24px,5vw,40px) 130px}
+body.is-single main{padding-top:clamp(40px,6vw,70px)}
+
+/* ---- 一覧：カードのグリッド ---- */
+.nw-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:46px;padding-bottom:30px;border-bottom:1px solid var(--line)}
+.nw-tabs button{all:unset;cursor:pointer;font-size:13.5px;padding:7px 20px;border-radius:999px;border:1px solid var(--line);background:var(--white);transition:.3s}
+.nw-tabs button .n{font-family:var(--en);font-size:15px;margin-left:8px;color:var(--rose)}
+.nw-tabs button:hover{border-color:var(--rose)}
+.nw-tabs button.on{background:var(--rose);border-color:var(--rose);color:#fff}.nw-tabs button.on .n{color:#fff}
+.nw-list{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 28px}
+.nw-thumb{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:var(--cream2);position:relative}
+.nw-thumb img{width:100%;height:100%;object-fit:contain;padding:12px;transition:transform 1s var(--ease)}
+.nw-item:hover .nw-thumb img{transform:scale(1.05)}
+.nw-txt{padding:18px 4px 0}
+.nw-meta{display:flex;align-items:center;gap:14px}
+.nw-date{font-family:var(--en);display:flex;align-items:baseline;gap:6px;color:var(--sub)}
+.nw-date .md{font-size:22px;color:var(--ink);line-height:1;order:-1}.nw-date .y{font-size:14px}.nw-date .w{display:none}
+.nw-cat{font-size:11px;letter-spacing:.12em;color:var(--rose-d);background:var(--rose-l);border-radius:99px;padding:0 12px;line-height:1.9}
+.nw-ttl{font-family:var(--min);font-weight:500;font-size:17px;line-height:1.7;margin:8px 0 6px;transition:color .3s}
+.nw-item:hover .nw-ttl{color:var(--rose-d)}
+.nw-ex{font-size:13px;color:var(--sub);line-height:1.9}
+.nw-more{display:none}
+.nw-list.show .nw-item{animation:up .9s var(--ease) both}
+.nw-list.show .nw-item:nth-child(2){animation-delay:.08s}.nw-list.show .nw-item:nth-child(3){animation-delay:.16s}.nw-list.show .nw-item:nth-child(4){animation-delay:.24s}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+.nw-empty{grid-column:1/-1;text-align:center;padding:60px 0;color:var(--sub)}
+.nw-pager{display:flex;justify-content:center;gap:8px;margin-top:70px;font-family:var(--en);font-size:18px}
+.nw-pager span{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--sub)}
+.nw-pager .on{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* ---- 記事：画像と本文の2カラム ---- */
+.nw-bc{font-size:12px;color:var(--sub);display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.nw-bc a{font-family:var(--en);font-size:14px;letter-spacing:.12em}.nw-bc a:hover{color:var(--rose)}
+.nw-bc em{font-style:normal}
+.post-head{padding-bottom:34px;margin-bottom:46px;border-bottom:1px solid var(--line)}
+.post-head .nw-date .md{font-size:28px}
+.post-ttl{font-family:var(--min);font-weight:500;font-size:clamp(24px,3.2vw,38px);line-height:1.6;margin-top:14px;max-width:900px}
+.post-grid{display:grid;grid-template-columns:5fr 6fr;gap:clamp(30px,5vw,70px);align-items:start}
+.post-eye{position:sticky;top:100px;cursor:zoom-in}
+.post-eye img{width:100%;border-radius:var(--r);background:var(--cream2)}
+.post-eye figcaption{font-size:11px;color:var(--sub);margin-top:8px}
+.post-body p{font-size:16px;line-height:2.2;margin-bottom:1.3em}
+.post-body p:first-child{font-family:var(--min);font-size:clamp(18px,1.9vw,21px);line-height:2}
+.post-info{background:var(--rose-l);border-radius:var(--r);padding:26px 30px;margin:34px 0}
+.post-info-h{font-family:var(--en);font-style:italic;font-size:24px;color:var(--rose-d);margin-bottom:8px}
+.post-info-h::before{content:"Information ";}
+.post-info-h{font-size:0}.post-info-h::before{font-size:24px}
+.post-info .r{display:grid;grid-template-columns:96px 1fr;padding:12px 0;border-top:1px solid rgba(125,80,91,.18)}
+.post-info dt{font-size:12.5px;color:var(--rose-d);letter-spacing:.15em}
+.post-info dd{font-weight:400;font-size:15px}
+.post-cta{display:inline-flex;align-items:center;gap:14px;background:var(--ink);color:#fff;border-radius:999px;padding:15px 36px;font-size:14px;letter-spacing:.1em;margin:14px 0;transition:background .3s}
+.post-cta::after{content:"→"}.post-cta:hover{background:var(--rose)}
+.post-share{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:40px;padding-top:26px;border-top:1px solid var(--line);font-size:12px}
+.post-share span{font-family:var(--en);font-size:15px;letter-spacing:.2em;margin-right:10px}
+.post-share a,.post-share button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:4px 16px;transition:.3s}
+.post-share a:hover,.post-share button:hover{background:var(--rose);border-color:var(--rose);color:#fff}
+.post-nav{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:stretch;margin:90px 0 80px}
+.post-nav a.older,.post-nav a.newer{background:var(--white);border-radius:var(--r);padding:20px 24px;transition:background .3s}
+.post-nav a.older:hover,.post-nav a.newer:hover{background:var(--rose-l)}
+.post-nav small{display:block;font-family:var(--en);font-size:14px;letter-spacing:.15em;color:var(--rose)}
+.post-nav a span{font-family:var(--min);font-size:14px;line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.post-nav .newer{text-align:right}
+.post-nav .to-list{align-self:center;border:1px solid var(--ink);border-radius:999px;padding:12px 28px;font-size:13px;transition:.3s}
+.post-nav .to-list:hover{background:var(--ink);color:#fff}
+.post-rel h2{font-family:var(--min);font-weight:500;font-size:19px;letter-spacing:.2em;margin-bottom:30px}
+
+.nw-lb{position:fixed;inset:0;z-index:200;background:rgba(43,40,38,.9);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .4s;cursor:zoom-out}
+.nw-lb.on{opacity:1;pointer-events:auto}
+.nw-lb img{max-width:100%;max-height:90vh;border-radius:14px}
+.nw-lb button{position:absolute;top:20px;right:26px;background:none;border:0;color:#fff;font-size:20px;cursor:pointer}
+
+footer{background:var(--ink);color:var(--cream);padding:60px clamp(24px,5vw,80px) 34px}
+footer .in{max-width:1180px;margin:0 auto}
+footer .logo{font-size:clamp(40px,5vw,64px)}footer small{display:block;margin-top:30px;font-size:11px;letter-spacing:.2em;opacity:.5}
+
+@media (max-width:860px){
+  nav{position:fixed;inset:0;background:var(--cream);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .5s}
+  .menu-open nav{opacity:1;pointer-events:auto}
+  nav ul{flex-direction:column;gap:22px}nav a{font-size:30px;font-style:italic}
+  .burger{display:block;position:relative;z-index:60}
+  .nw-list{grid-template-columns:1fr 1fr;gap:30px 16px}
+  .nw-ex{display:none}.nw-ttl{font-size:15px}
+  .post-grid{grid-template-columns:1fr}
+  .post-eye{position:static;max-width:480px}
+  .post-nav{grid-template-columns:1fr 1fr}
+  .post-nav .to-list{grid-column:1/-1;grid-row:2;justify-self:center}
+}
+@media (max-width:480px){.nw-list{grid-template-columns:1fr}.nw-ex{display:block}}
+</style>
+</head>
+<body>
+<header>
+  <a href="B_Harmony.html" class="logo">Coro Natura</a>
+  <nav><ul>
+    <li><a href="B_Harmony.html#about">About</a></li><li><a href="B_Harmony.html#career">Career</a></li><li><a href="B_Harmony.html#conductor">Conductor</a></li><li><a href="B_News.html" class="on">News</a></li><li><a href="B_Harmony.html#contact" class="contact">Contact</a></li>
+  </ul></nav>
+  <button class="burger" id="burger">Menu</button>
+</header>
+<div class="ph"><span class="no">04</span><h1>News</h1><p>お知らせ</p></div>
+<main id="news-root"></main>
+<footer><div class="in"><div class="logo">Coro Natura</div><small>© Coro Natura</small></div></footer>
+<script src="assets/data.js"></script>
+<script src="assets/news.js"></script>
+<script>
+CNNews.mount({top:"B_Harmony.html"});
+document.getElementById('burger').onclick=function(){document.body.classList.toggle('menu-open');this.textContent=document.body.classList.contains('menu-open')?'Close':'Menu'};
+</script>
+</body>
+</html>

@@ -361,7 +361,7 @@ footer .cp{max-width:1180px;margin:50px auto 0;font-size:11px;letter-spacing:.2e
   <div class="wrap">
     <div class="news-top">
       <div class="lbl fade"><span class="no">04</span><h2>News</h2><span class="ja">お知らせ</span></div>
-      <a href="#" class="btn fade">View all</a>
+      <a href="B_News.html" class="btn fade">View all</a>
     </div>
     <div class="ng" id="ng"></div>
   </div>
@@ -453,7 +453,7 @@ $('#cbody').innerHTML=`<p>${P[0]}</p><div class="rest"><div>${P.slice(1).map(p=>
 $('#cbtn').onclick=function(){const b=$('#cbody');b.classList.toggle('open');this.textContent=b.classList.contains('open')?'Close':'Read more'};
 
 /* news（WP: 最新3件） */
-$('#ng').innerHTML=CN.news.map(n=>{const [y,mo,d]=CN.fmt(n.d).split('.');return `<a href="#" class="nc fade"><figure><img src="assets/img/${n.img}.jpg" alt="" loading="lazy"><span class="date"><b>${mo}.${d}</b><small>${y}</small></span></figure><span class="cat">${n.cat}</span><h4>${n.t}</h4></a>`}).join('')+`<div class="nc none fade"><figure>投稿がありません。</figure></div>`;
+$('#ng').innerHTML=CN.news.slice(0,3).map(n=>{const [y,mo,d]=CN.fmt(n.d).split('.');return `<a href="B_News.html?id=${n.id}" class="nc fade"><figure><img src="assets/img/${n.img}.jpg" alt="" loading="lazy"><span class="date"><b>${mo}.${d}</b><small>${y}</small></span></figure><span class="cat">${n.cat}</span><h4>${n.t}</h4></a>`}).join('');
 
 /* reveal + counters */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);

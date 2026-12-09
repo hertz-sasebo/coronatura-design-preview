@@ -350,7 +350,7 @@ footer small{font-size:11px;letter-spacing:.2em;opacity:.6}
   <div class="wrap">
     <div class="sec-title reveal"><span class="en">News</span><span class="ja">お知らせ</span></div>
     <div class="news-list reveal" id="news-list"><!-- WP: have_posts() ループで出力 --></div>
-    <div class="more"><a href="#" class="btn">View all</a></div>
+    <div class="more"><a href="A_News.html" class="btn">View all</a></div>
   </div>
 </section>
 <div class="news-thumb" id="nthumb"><img alt=""></div>
@@ -432,7 +432,7 @@ $('#fold').innerHTML=CN.conductor.paras.map(p=>`<p>${p}</p>`).join('');
 $('#fold-btn').onclick=function(){const f=$('#fold');f.classList.toggle('open');this.textContent=f.classList.contains('open')?'Close':'Read more'};
 
 /* news */
-$('#news-list').innerHTML=CN.news.map(n=>`<a href="#" class="news-item" data-img="${n.img}"><span class="date">${CN.fmt(n.d)}</span><span class="cat">${n.cat}</span><span class="ttl">${n.t}</span><span class="arr">→</span></a>`).join('');
+$('#news-list').innerHTML=CN.news.slice(0,3).map(n=>`<a href="A_News.html?id=${n.id}" class="news-item" data-img="${n.img}"><span class="date">${CN.fmt(n.d)}</span><span class="cat">${n.cat}</span><span class="ttl">${n.t}</span><span class="arr">→</span></a>`).join('');
 const th=$('#nthumb');
 $$('.news-item').forEach(a=>{a.addEventListener('mouseenter',()=>{th.querySelector('img').src=`assets/img/${a.dataset.img}.jpg`;th.classList.add('on')});a.addEventListener('mouseleave',()=>th.classList.remove('on'));a.addEventListener('mousemove',e=>{th.style.left=e.clientX+24+'px';th.style.top=e.clientY-90+'px'})});
 
